@@ -2,14 +2,6 @@ diff --git a/authd.c b/authd.c
 index a2072de..07c6f0d 100644
 --- a/authd.c
 +++ b/authd.c
-@@ -240,7 +240,6 @@ static void create_opt(int argc, char *argv[]) {
-     opt.passwd = vstrdup(DFL_PASSWD);
-     if ((opt.mapped = calloc(HEX_LEN_MAX + sizeof '\0', sizeof(char))) == NULL)
-         handle_error(NULL);
--    memset(opt.mapped, '0', HEX_LEN_MAX);
-     opt.multiquery = 1;
-     opt.timeout = UINT_MAX;
-     while ((c = getopt_long(argc, argv, SHORT_OPTS, LONG_OPTS, &i)) != -1) {
 @@ -539,7 +538,9 @@ static char *get_created_tok_addr(const char *peer_addr_hex) {
              }
              // hex addr must have even number of digits
@@ -41,3 +33,4 @@ index a2072de..07c6f0d 100644
  
          if (!S_ISREG(file.st_mode)) return false;       // no dirs, devs, etc.
          if  (file.st_mode & (S_IROTH | S_IWOTH)) return false;  // no ------rw-
+

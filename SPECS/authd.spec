@@ -3,7 +3,7 @@
 Summary: A RFC 1413 ident protocol daemon
 Name: authd
 Version: 1.4.4
-Release: 5%{?dist}
+Release: 5%{?dist}.1
 License: GPLv2+
 URL: https://github.com/InfrastructureServices/authd
 Obsoletes: pidentd < 3.2
@@ -73,6 +73,9 @@ chmod o-rw %{_sysconfdir}/ident.key
 %{_unitdir}/*
 
 %changelog
+* Wed Jul 17 2019 Pavel Zhukov <pzhukov@redhat.com> - 1.4.4-5.1
+- Resolves: #1722492 - Partially revert covscan fix 
+
 * Mon Feb 18 2019 Pavel Zhukov <pzhukov@redhat.com> - 1.4.4-5
 - Related: #1642073 - Properly pass hardened ld flags
 - Fix covscan reported errors
